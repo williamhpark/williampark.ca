@@ -2,12 +2,12 @@ import { lessons, STAGES } from '../data/lessons';
 import type { FleetEvent } from './fleet';
 
 export const GPUS_PER_MACHINE = 8;
-const TAKES = 45;
+const TAKES = 18;
 const SAVE_EVERY = 0.2;
-const NOTICE_AFTER = 1.6;
-const SWAP_TAKES = 2.2;
-const SAVE_TAKES = 0.7;
-const CELEBRATE = 7;
+const NOTICE_AFTER = 0.9;
+const SWAP_TAKES = 1.2;
+const SAVE_TAKES = 0.35;
+const CELEBRATE = 4;
 
 export type Phase = 'training' | 'saving' | 'waiting' | 'swapping' | 'done';
 
