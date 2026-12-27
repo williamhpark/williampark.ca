@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { email, prompts } from '../../src/data/prompts';
+import { email, prompts, type SceneId } from '../../src/data/prompts';
 
-const headings = {
+const headings: Partial<Record<SceneId, string>> = {
   work: 'I work on infrastructure at Uber',
   school: 'I studied computer engineering at the University of Waterloo',
   fun: 'Guitar, soccer, and snowboarding are a few of my hobbies',
@@ -22,7 +22,7 @@ for (const { id, question, answer } of prompts) {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.getByRole('button', { name: question }).click();
-    await expect(page.getByRole('heading', { name: headings[id] })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: headings[id]! })).toBeInViewport();
     await expect(page.getByRole('heading', { level: 1 })).toBeHidden();
     await expect(page.getByRole('log')).toContainText(answer);
     const overflow = await page.evaluate(

@@ -15,6 +15,10 @@ npm run check   # formatting, types, tests, build and browser tests
 2. Add a section with the same `id` to `src/pages/index.astro`, and its colors to `src/styles/global.css`.
 3. Add its heading to `tests/e2e/site.spec.ts`.
 
+## Projects page
+
+The projects page is switched off and holds placeholders. Run `npm run dev:projects` to see it. To launch it, set `PUBLIC_SHOW_PROJECTS` to `true` in Render. Replace the placeholders in `src/data/projects.ts` first.
+
 ## Messages
 
 Set `PUBLIC_FORM_ENDPOINT` to a form service URL such as Formspree. Without it, the form opens the visitor's email app.

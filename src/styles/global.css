@@ -108,6 +108,12 @@ button {
   background: #ffd84d;
 }
 
+#stage[data-scene='projects'] {
+  --mark: #ffd9bd;
+  background: #ffa263;
+  color: #2b1608;
+}
+
 #stage[data-scene='fun'] {
   --mark: #ffffff;
   background: #cfdeed;
@@ -190,6 +196,38 @@ button {
 
 .link[aria-pressed='true'] {
   text-decoration-thickness: 3px;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+  margin: 12px 0 40px;
+  padding: 0;
+  list-style: none;
+}
+
+.placeholder {
+  padding: 20px;
+  border: 1.5px dashed currentColor;
+  border-radius: 10px;
+}
+
+.links:empty {
+  display: none;
+}
+
+h3 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  gap: 18px;
+  margin-top: 4px;
+  font-weight: 500;
 }
 
 .toys {
@@ -496,6 +534,7 @@ textarea {
   }
 
   #stage[data-scene='home'],
+  #stage[data-scene='projects'],
   #stage[data-scene='contact'] {
     min-height: 0;
   }
@@ -522,6 +561,7 @@ textarea {
 
   /* These pages make no sound, and the switch would crowd the form. */
   #stage[data-scene='home'] ~ #chat #sound,
+  #stage[data-scene='projects'] ~ #chat #sound,
   #stage[data-scene='contact'] ~ #chat #sound {
     display: none;
   }

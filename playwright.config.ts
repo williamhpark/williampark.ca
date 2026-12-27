@@ -3,11 +3,14 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests/e2e',
   use: { baseURL: 'http://localhost:4321', trace: 'retain-on-failure' },
-  webServer: {
-    command: 'npx vite preview --port 4321 --strictPort',
-    url: 'http://localhost:4321',
-    reuseExistingServer: true,
-  },
+  webServer: [
+    { command: 'node tests/serve.mjs dist 4321', port: 4321, reuseExistingServer: true },
+    {
+      command: 'node tests/serve.mjs dist-projects 4322',
+      port: 4322,
+      reuseExistingServer: true,
+    },
+  ],
   projects: [
     {
       name: 'desktop',

@@ -1,5 +1,6 @@
 node_modules
 dist
+dist-projects
 .astro
 .env
 test-results
