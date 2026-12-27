@@ -1,5 +1,5 @@
 dist
-dist-projects
+dist-test
 .astro
 package-lock.json
 test-results

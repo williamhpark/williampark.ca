@@ -9,10 +9,10 @@
     "dev": "astro dev",
     "dev:projects": "PUBLIC_SHOW_PROJECTS=true astro dev",
     "build": "astro build",
-    "build:projects": "PUBLIC_SHOW_PROJECTS=true astro build --outDir dist-projects",
+    "build:test": "PUBLIC_SHOW_PROJECTS=true PUBLIC_FORM_ENDPOINT=https://forms.example/f/test astro build --outDir dist-test",
     "preview": "astro preview",
     "format": "prettier --write .",
-    "check": "prettier --check . && astro check && vitest run && npm run build && npm run build:projects && playwright test"
+    "check": "prettier --check . && astro check && vitest run && npm run build && npm run build:test && playwright test"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

@@ -6,7 +6,7 @@ import { FunScene } from './fun';
 import { GpuScene } from './gpus';
 import { honk } from './honk';
 import { machineSound } from './machines';
-import { mailto, problemWith, send } from './message';
+import { acceptsEmail, cannotReceive, mailto, problemWith, send } from './message';
 import { SchoolScene } from './school';
 import { Sound } from './sound';
 import { WorkScene } from './work';
@@ -249,6 +249,11 @@ form.addEventListener('submit', (event) => {
 async function deliver(message: { email: string; note: string }) {
   const button = find<HTMLButtonElement>('#send');
   button.disabled = true;
+  if (!(await acceptsEmail(message.email))) {
+    button.disabled = false;
+    problem.textContent = cannotReceive(message.email);
+    return;
+  }
   const sent = await send(endpoint!, message);
   button.disabled = false;
   if (!sent) {
