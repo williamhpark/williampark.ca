@@ -11,15 +11,10 @@ const CELEBRATE = 4;
 
 export type Phase = 'training' | 'saving' | 'waiting' | 'swapping' | 'done';
 
-/**
- * An AI model learning on many GPUs that work in step. If one stops, they all wait while its
- * machine is swapped for a spare, then carry on from the last save.
- */
 export class Training {
   phase: Phase = 'training';
   progress = 0;
   saved = 0;
-  /** Broken GPUs, numbered across the whole fleet. */
   readonly broken = new Set<number>();
   private runs = 0;
   private timer = 0;
@@ -33,7 +28,6 @@ export class Training {
     return this.machines * GPUS_PER_MACHINE;
   }
 
-  /** How much the AI has learned, from 0 to the last stage. */
   get stage() {
     return STAGES.filter((needed) => this.progress >= needed).length - 1;
   }
@@ -81,8 +75,8 @@ export class Training {
     return true;
   }
 
-  breakRandom(random = Math.random) {
-    return this.break(Math.floor(random() * this.gpus));
+  breakRandom() {
+    this.break(Math.floor(Math.random() * this.gpus));
   }
 
   save() {

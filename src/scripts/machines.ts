@@ -1,7 +1,6 @@
 import type { FleetEvent } from './fleet';
 import type { Sound } from './sound';
 
-/** Notes that sound good together in any order, so a busy fleet stays pleasant. */
 const NOTES = [392, 440, 523.25, 587.33, 659.25];
 
 function tone(

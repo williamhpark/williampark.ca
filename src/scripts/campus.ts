@@ -3,7 +3,6 @@ import type { Point } from './canvas';
 export interface Goose extends Point {
   goal: Point;
   mood: 'calm' | 'angry' | 'eating';
-  /** Seconds left before an angry goose gives up, or before a calm one can be upset again. */
   patience: number;
   honking: number;
   facing: 1 | -1;
@@ -25,13 +24,11 @@ const STROLL = 24;
 const CHASE = 96;
 const NOTICE = 58;
 const CATCH = 22;
-/** An angry goose honks a warning before it charges. */
 const TEMPER = 2.4;
 const CHARGE = 1.7;
 const MOST_GEESE = 7;
 const TIMES = ['once', 'twice'];
 
-/** A student trying to reach class across a field of territorial geese. */
 export class Campus {
   readonly horizon: number;
   readonly start: Point;
@@ -71,7 +68,6 @@ export class Campus {
     while (this.geese.length < Math.min(MOST_GEESE, 2 + wins)) this.addGoose();
   }
 
-  /** Things further away look smaller. */
   scale(y: number) {
     return this.unit * (0.66 + (0.44 * (y - this.horizon)) / (this.height - this.horizon));
   }
@@ -104,7 +100,6 @@ export class Campus {
     this.onHonk();
   }
 
-  /** Moves everything on. Returns true while something the visitor started is still happening. */
   advance(dt: number, still = false): boolean {
     if (this.snack && (this.snack.left -= dt) <= 0) {
       this.snack = undefined;
@@ -125,7 +120,6 @@ export class Campus {
     return Math.hypot((x - this.pond.x) / (rx + margin), (y - this.pond.y) / (ry + margin)) < 1;
   }
 
-  /** The start and the doorstep are off limits to geese. */
   safe(point: Point) {
     return (
       this.distance(point, this.start) < 80 * this.unit ||
@@ -241,7 +235,6 @@ export class Campus {
     }
   }
 
-  /** Walks towards a goal, slower up and down than side to side. Returns true on arrival. */
   private step(who: Point & { facing: 1 | -1 }, goal: Point, pace: number): boolean {
     const left = this.distance(who, goal);
     const reach = pace * this.unit;

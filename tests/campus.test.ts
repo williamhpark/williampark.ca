@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Campus } from '../src/scripts/campus';
 
-/** Repeatable random numbers. */
 const seeded = (seed: number) => () => {
   seed = (seed * 16807) % 2147483647;
   return seed / 2147483647;

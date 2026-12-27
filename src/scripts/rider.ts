@@ -2,9 +2,7 @@ const SPEED = 190;
 const HOP = 0.62;
 const EDGE = 34;
 
-/** A snowboarder who rides each guitar string in turn, then the snow, then starts again. */
 export class Rider {
-  /** Which line they're on. The last one is the snow. */
   line = 0;
   x = -EDGE;
   y = 0;
@@ -28,7 +26,6 @@ export class Rider {
     return this.line === this.lines.length - 1;
   }
 
-  /** A trick jump down to the next line. */
   jump() {
     if (this.riding && !this.onSnow) this.leave(this.facing);
   }

@@ -1,15 +1,9 @@
-import type { Frame, Point, Scene } from './canvas';
+import { FONT, type Box, type Frame, type Point, type Scene } from './canvas';
 import { CAPACITY, Fleet, type FleetEvent } from './fleet';
 
 const COLORS = ['#8cc3ac', '#d5e3a6', '#9cc9de', '#f1cd84'];
-const FONT = "'Hanken Grotesk Variable', sans-serif";
 const TRAY = 46;
 const RACK_PADDING = 7;
-
-interface Box extends Point {
-  width: number;
-  height: number;
-}
 
 export class WorkScene implements Scene {
   fleet = new Fleet(1, 1);
@@ -131,7 +125,6 @@ export class WorkScene implements Scene {
     ctx.globalAlpha = 1;
   }
 
-  /** Where each job belongs: side by side in its machine, or in the waiting tray. */
   private targets(width: number, height: number): Box[] {
     const filled = this.fleet.machines.map(() => 0);
     const trayStart = this.rack.left + 72;
@@ -144,16 +137,19 @@ export class WorkScene implements Scene {
     return this.fleet.jobs.map((job) => {
       const bay = this.bay(job.machine ?? 0);
       const unit = bay.width / CAPACITY;
-      const size = { width: unit * job.size, height: bay.height };
       if (job.machine === undefined) {
-        const x = tray;
-        size.width = trayUnit * job.size;
-        tray += size.width;
-        return { x, y: height - TRAY / 2 - bay.height / 2, ...size };
+        const box = {
+          ...bay,
+          x: tray,
+          y: height - (TRAY + bay.height) / 2,
+          width: trayUnit * job.size,
+        };
+        tray += box.width;
+        return box;
       }
       const x = bay.x + unit * filled[job.machine]!;
       filled[job.machine]! += job.size;
-      return { x, y: bay.y, ...size };
+      return { ...bay, x, width: unit * job.size };
     });
   }
 
