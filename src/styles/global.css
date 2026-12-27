@@ -1,0 +1,549 @@
+:root {
+  --ink: #12201b;
+  --mint: #f1f5f2;
+  --pine: #12352c;
+  font-family: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h1,
+h2 {
+  max-width: 17em;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(38px, 5vw, 66px);
+}
+
+h2 {
+  font-size: clamp(32px, 3.6vw, 48px);
+}
+
+/* A highlighter that sweeps across key words in a heading. */
+mark {
+  color: inherit;
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 60% / 0 78%;
+  border-radius: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.25s ease-out;
+}
+
+mark:hover {
+  background-size: 100% 78%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid currentColor;
+  border-radius: 22px;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid #e2572b;
+  outline-offset: 3px;
+}
+
+#stage {
+  --mark: #ffd84d;
+  display: grid;
+  min-height: 100vh;
+  background: #fff;
+  transition: background-color 0.4s ease;
+}
+
+#stage[data-scene='work'] {
+  --mark: #2f7d62;
+  background: var(--pine);
+  color: #eef5ef;
+}
+
+#stage[data-scene='school'] {
+  --mark: #fff3b8;
+  background: #ffd84d;
+}
+
+#stage[data-scene='fun'] {
+  --mark: #ffffff;
+  background: #cfdeed;
+  color: #13233a;
+}
+
+#stage > section {
+  --side: clamp(20px, 5vw, 68px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(28px, 4.5vw, 60px) var(--side) 0;
+  font-size: 19px;
+}
+
+#stage img {
+  display: block;
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: left center;
+}
+
+#home img {
+  margin-bottom: 8px;
+  width: clamp(112px, 12vw, 144px);
+  height: auto;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1vw, 12px);
+}
+
+.title img {
+  flex: none;
+  width: clamp(76px, 8vw, 100px);
+  height: auto;
+}
+
+#stage p {
+  max-width: 60ch;
+}
+
+#contact ul {
+  margin: 20px 0 40px;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(21px, 2.4vw, 28px);
+  font-weight: 500;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.reveal span {
+  display: inline-block;
+  padding-left: 0.6em;
+  font-size: 0.8em;
+  font-weight: 400;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.reveal:hover span,
+.reveal:focus-visible span {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  font-size: inherit;
+  text-decoration: underline 1px;
+  text-underline-offset: 4px;
+}
+
+.link[aria-pressed='true'] {
+  text-decoration-thickness: 3px;
+}
+
+.toys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 6px;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.score {
+  flex-basis: 100%;
+}
+
+@media (max-width: 480px) {
+  .score {
+    min-height: 3em;
+  }
+}
+
+.score span + span {
+  margin-left: 0.4em;
+}
+
+.toys button:hover,
+#reset:hover,
+#sound:hover {
+  background: rgb(128 150 140 / 0.22);
+}
+
+#pupil {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+#pupil svg {
+  flex: none;
+  fill: none;
+  stroke: var(--pine);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#pupil rect {
+  fill: #7ee2a8;
+  stroke: none;
+}
+
+#pupil .pins {
+  stroke: #4f9a78;
+}
+
+#pupil circle {
+  fill: var(--pine);
+  stroke: none;
+}
+
+#pupil .board {
+  fill: #ffd84d;
+}
+
+#pupil .cap {
+  stroke: #ffd84d;
+}
+
+#pupil .face,
+#pupil .cap {
+  display: none;
+}
+
+#pupil:not([data-asleep]):is([data-stage='0'], [data-stage='1']) .lost,
+#pupil:not([data-asleep]):is([data-stage='2'], [data-stage='3']) .unsure,
+#pupil:not([data-asleep]):is([data-stage='4'], [data-stage='5']) .bright,
+#pupil[data-asleep] .asleep,
+#pupil[data-stage='5'] .cap {
+  display: inline;
+}
+
+#pupil-question {
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+/* Room for the longest answer, so the GPUs below never jump. */
+#pupil-answer {
+  min-height: 2.6em;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.picture {
+  position: relative;
+  flex: 1 1 380px;
+  min-height: 380px;
+  margin: 4px calc(-1 * var(--side)) 0;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+#chat {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  background: var(--mint);
+  font-size: 17px;
+}
+
+#chat header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+}
+
+#chat header > svg {
+  fill: var(--pine);
+  stroke-linecap: round;
+}
+
+#chat rect {
+  fill: #8cc3ac;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+#sound {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+}
+
+#sound svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#sound .speaker {
+  fill: currentColor;
+}
+
+#sound[aria-pressed='true'] .cross,
+#sound[aria-pressed='false'] .waves {
+  display: none;
+}
+
+.legs {
+  stroke: #5b9480;
+  stroke-width: 2.5;
+}
+
+.mouth {
+  fill: none;
+  stroke: var(--pine);
+  stroke-width: 2;
+}
+
+#chat[data-busy] .eyes {
+  animation: look 1s ease-in-out infinite alternate;
+}
+
+@keyframes look {
+  from {
+    transform: translateX(-2px);
+  }
+  to {
+    transform: translateX(2px);
+  }
+}
+
+#log {
+  flex: 1;
+  min-height: 120px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#log p {
+  max-width: 94%;
+  overflow-wrap: anywhere;
+}
+
+#log .visitor {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 9px 15px;
+  border-radius: 18px 18px 4px;
+  background: var(--ink);
+  color: #fff;
+}
+
+#log .waiting {
+  color: #4a5a52;
+}
+
+#prompts,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prompt {
+  border-color: #b9c5be;
+  background: #fff;
+  text-align: left;
+}
+
+.prompt:hover {
+  border-color: var(--ink);
+}
+
+.prompt[aria-pressed='true'],
+#send {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+#send:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#message {
+  display: grid;
+  gap: 12px;
+  font-size: 16px;
+}
+
+#message label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+}
+
+#message .trap {
+  position: absolute;
+  left: -9999px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #7f9088;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 17px;
+  font-weight: 400;
+  resize: vertical;
+}
+
+#problem {
+  color: #a3321a;
+}
+
+#problem:empty {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  #pupil-answer {
+    min-height: 5.2em;
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 860px) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #stage {
+    min-height: 88svh;
+  }
+
+  #stage[data-scene='home'],
+  #stage[data-scene='contact'] {
+    min-height: 0;
+  }
+
+  #stage[data-scene='home'] > section {
+    padding-bottom: 36px;
+  }
+
+  #chat {
+    position: static;
+    height: auto;
+    min-height: 0;
+  }
+
+  /* The chat sits below the picture here, so keep the switch within reach. */
+  #sound {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  /* These pages make no sound, and the switch would crowd the form. */
+  #stage[data-scene='home'] ~ #chat #sound,
+  #stage[data-scene='contact'] ~ #chat #sound {
+    display: none;
+  }
+
+  #log {
+    flex: none;
+    min-height: 0;
+    max-height: 50svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (scripting: none) {
+  #chat,
+  .picture,
+  .toys {
+    display: none;
+  }
+}

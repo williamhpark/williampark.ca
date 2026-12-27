@@ -1,0 +1,283 @@
+---
+import '@fontsource-variable/hanken-grotesk';
+import call from '../assets/call.webp';
+import grin from '../assets/grin.webp';
+import laptop from '../assets/laptop.webp';
+import raise from '../assets/raise.webp';
+import wave from '../assets/wave.webp';
+import '../styles/global.css';
+import { email, greeting, prompts } from '../data/prompts';
+
+const title = 'William Park';
+const description = 'William Park is a software engineer in Seattle. Ask his agent about him.';
+const links = [
+  { name: 'Email', detail: email, href: `mailto:${email}` },
+  {
+    name: 'LinkedIn',
+    detail: 'williamparkuw',
+    href: 'https://www.linkedin.com/in/williamparkuw/',
+  },
+  { name: 'GitHub', detail: 'williamhpark', href: 'https://github.com/williamhpark' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site} />
+  </head>
+  <body>
+    <main id="stage" data-scene="home">
+      <section id="home">
+        <img src={wave.src} width="144" height="144" alt="William as a cartoon, waving" />
+        <h1>
+          I’m <mark>William&nbsp;Park</mark>, a <mark>software engineer</mark> in{' '}
+          <mark>Seattle</mark>.
+        </h1>
+        <p>Ask my agent about me.</p>
+      </section>
+
+      <section id="work">
+        <div class="title">
+          <img src={laptop.src} width="100" height="100" alt="" loading="lazy" />
+          <h2>
+            I work on <mark>infrastructure</mark> at <mark>Uber</mark>
+          </h2>
+        </div>
+        <p data-demo="machines">
+          I help run the machines that Uber’s software runs on. Pick a machine to break it, and
+          watch its jobs, the colored blocks, restart elsewhere.
+        </p>
+        <p data-demo="gpus" hidden>
+          AI models learn on lots of GPUs at once, all working in step. Watch this one get smarter,
+          then break a GPU and see what it forgets.
+        </p>
+        <p>
+          I’m also into{' '}
+          <button type="button" class="link" id="show-gpus" aria-pressed="false">
+            GPUs
+          </button>
+          , the chips that AI runs on.
+        </p>
+        <div class="toys" data-demo="machines">
+          <button type="button" id="break">
+            Break one
+          </button>
+          <button type="button" id="break-rack">
+            Break a whole rack
+          </button>
+          <button type="button" id="repair">
+            Repair all
+          </button>
+          <span id="fleet-status" class="score" role="status"></span>
+        </div>
+        <div class="toys" data-demo="gpus" hidden>
+          <button type="button" id="break-gpu">
+            Break one
+          </button>
+          <button type="button" id="save">
+            Save progress
+          </button>
+          <button type="button" id="show-machines">
+            Back to the machines
+          </button>
+          <span id="gpu-status" class="score" role="status"></span>
+        </div>
+        <div class="picture" data-demo="machines">
+          <canvas role="img" aria-label="Racks of machines, each running a few jobs"></canvas>
+        </div>
+        <div id="pupil" data-demo="gpus" data-stage="0" hidden>
+          <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true">
+            <path class="pins" d="M5 27h6M5 36h6M5 45h6M53 27h6M53 36h6M53 45h6"></path>
+            <rect x="11" y="16" width="42" height="40" rx="9"></rect>
+            <g class="face lost">
+              <path d="M20 28l7 7M27 28l-7 7M37 28l7 7M44 28l-7 7M23 46q3-5 6 0t6 0 6 0"></path>
+            </g>
+            <g class="face unsure">
+              <path d="M20 26l7 2M25 46h14"></path>
+              <circle cx="24" cy="34" r="2.6"></circle>
+              <circle cx="40" cy="34" r="2.6"></circle>
+            </g>
+            <g class="face bright">
+              <path d="M23 43q9 8 18 0"></path>
+              <circle cx="24" cy="33" r="3.2"></circle>
+              <circle cx="40" cy="33" r="3.2"></circle>
+            </g>
+            <g class="face asleep">
+              <path d="M20 34q4 4 8 0M36 34q4 4 8 0M29 46h6"></path>
+            </g>
+            <g class="cap">
+              <path class="board" d="M32 3L58 13 32 23 6 13z"></path>
+              <path d="M54 14v11"></path>
+            </g>
+          </svg>
+          <div>
+            <p id="pupil-question"></p>
+            <p id="pupil-answer"></p>
+          </div>
+        </div>
+        <div class="picture" data-demo="gpus" hidden>
+          <canvas
+            role="img"
+            aria-label="Machines full of GPUs, pulsing together as they train an AI model"
+          ></canvas>
+        </div>
+      </section>
+
+      <section id="school">
+        <div class="title">
+          <img src={raise.src} width="100" height="100" alt="" loading="lazy" />
+          <h2>
+            I studied <mark>computer engineering</mark> at the <mark>University of Waterloo</mark>
+          </h2>
+        </div>
+        <p>
+          The geese were there first. Tap the grass to walk to class, or tap a goose to hear it
+          honk. Just don’t get too close.
+        </p>
+        <div class="toys">
+          <button type="button" id="walk">
+            Walk to class
+          </button>
+          <button type="button" id="snack">
+            Drop your lunch
+          </button>
+          <button type="button" id="honk">
+            Honk
+          </button>
+          <div class="score">
+            <span id="school-status" role="status"></span>
+            <span id="honks"></span>
+          </div>
+        </div>
+        <div class="picture">
+          <canvas
+            tabindex="0"
+            role="application"
+            aria-label="A student crossing a campus field to class, past a pond, trees, and wandering geese. Use the arrow keys to walk."
+          ></canvas>
+        </div>
+      </section>
+
+      <section id="fun">
+        <div class="title">
+          <img src={grin.src} width="100" height="100" alt="" loading="lazy" />
+          <h2>
+            <mark>Guitar</mark>, <mark>soccer</mark>, and <mark>snowboarding</mark> are a few of my
+            hobbies
+          </h2>
+        </div>
+        <p>
+          Run your cursor across the strings, or tap them. Tap the snowboarder to jump, or the ball
+          to kick it.
+        </p>
+        <div class="toys">
+          <button type="button" id="strum">
+            Strum
+          </button>
+          <button type="button" id="jump">
+            Jump
+          </button>
+          <button type="button" id="kick">
+            Kick the ball
+          </button>
+        </div>
+        <div class="picture">
+          <canvas
+            role="img"
+            aria-label="A snowboarder riding six guitar strings, with a soccer ball and falling snow"
+          ></canvas>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="title">
+          <img src={call.src} width="100" height="100" alt="" loading="lazy" />
+          <h2>Say hello</h2>
+        </div>
+        <p>Write to me in the chat, or find me here.</p>
+        <ul>
+          {links.map(({ name, detail, href }) => (
+            <li>
+              <a class="reveal" href={href}>
+                {name}
+                <span>{detail}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+
+    <aside id="chat" aria-label="Chat with William’s agent">
+      <header>
+        <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+          <path class="legs" d="M2 16h6M2 24h6M2 32h6M40 16h6M40 24h6M40 32h6"></path>
+          <rect x="7" y="7" width="34" height="34" rx="8"></rect>
+          <g class="eyes">
+            <circle cx="18" cy="22" r="2.6"></circle>
+            <circle cx="30" cy="22" r="2.6"></circle>
+          </g>
+          <path class="mouth" d="M20 29q4 4 8 0"></path>
+        </svg>
+        <div class="controls">
+          <button type="button" id="reset" hidden>
+            Clear chat
+          </button>
+          <button type="button" id="sound" aria-label="Sound" aria-pressed="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path class="speaker" d="M4 9v6h4l5 4V5L8 9z"></path>
+              <path class="waves" d="M16 9q2 3 0 6M18.6 6.5q4 5.5 0 11"></path>
+              <path class="cross" d="M16.5 9.5l5 5M21.5 9.5l-5 5"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div id="log" role="log" tabindex="0" aria-label="Conversation">
+        <p class="agent">{greeting}</p>
+      </div>
+      <div id="prompts" role="group" aria-label="Prompts">
+        {prompts.map(({ id, question }) => (
+          <button type="button" class="prompt" data-prompt={id} aria-pressed="false">
+            {question}
+          </button>
+        ))}
+      </div>
+      <form id="message" novalidate hidden>
+        <label>
+          Your email
+          <input name="email" type="email" maxlength="200" autocomplete="email" />
+        </label>
+        <label>
+          Message to William<textarea name="note" rows="4" maxlength="5000"></textarea>
+        </label>
+        <label class="trap" aria-hidden="true">
+          Website
+          <input name="website" tabindex="-1" autocomplete="off" />
+        </label>
+        <p id="problem" role="alert"></p>
+        <div class="actions">
+          <button type="submit" id="send" class="prompt">
+            Send message
+          </button>
+          <button type="button" id="back" class="prompt">
+            Back to prompts
+          </button>
+        </div>
+      </form>
+    </aside>
+    <script>
+      import '../scripts/agent';
+    </script>
+  </body>
+</html>
