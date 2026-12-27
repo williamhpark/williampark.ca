@@ -416,11 +416,10 @@ for (const [name, detail, href] of [
   });
 }
 
-test('LinkedIn and GitHub open in a new tab, and Email does not', async ({ page }) => {
+test('every contact link opens in a new tab', async ({ page }) => {
   await page.goto('/#contact');
   const links = page.locator('#contact .reveal');
-  await expect(links.nth(0)).not.toHaveAttribute('target');
-  for (const n of [1, 2]) {
+  for (const n of [0, 1, 2]) {
     await expect(links.nth(n)).toHaveAttribute('target', '_blank');
     await expect(links.nth(n)).toHaveAttribute('rel', 'noopener');
   }
