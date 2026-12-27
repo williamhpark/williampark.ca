@@ -36,7 +36,8 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
 const soundSwitch = find('#sound');
-const sound = new Sound((audible) => soundSwitch.setAttribute('aria-pressed', String(audible)));
+const sound = new Sound();
+soundSwitch.setAttribute('aria-pressed', String(sound.on));
 const onMachine = (event: FleetEvent, size: number) => machineSound(sound, event, size);
 const work = new WorkScene(showIn('#fleet-status'), onMachine);
 const gpus = new GpuScene(
@@ -116,16 +117,9 @@ find('#school canvas').addEventListener('keydown', (event) => {
   school.campus.walkTo({ x: student.x + step[0], y: student.y + step[1] });
   players.school.wake();
 });
-onClick('#sound', () => sound.toggle());
+onClick('#sound', () => soundSwitch.setAttribute('aria-pressed', String(sound.toggle())));
 for (const event of ['click', 'pointerdown', 'pointerup', 'keydown'])
-  document.addEventListener(
-    event,
-    ({ target }) => {
-      // The switch turns sound on by itself. Unlocking first would make it turn sound off.
-      if (!soundSwitch.contains(target as Node)) sound.unlock();
-    },
-    { capture: true },
-  );
+  document.addEventListener(event, () => sound.unlock(), { capture: true });
 
 let timer = 0;
 const after = (action: () => void) => {
