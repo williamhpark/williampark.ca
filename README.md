@@ -23,6 +23,11 @@ The projects page is switched off and holds placeholders. Run `npm run dev:proje
 
 Set `PUBLIC_FORM_ENDPOINT` to a form service URL such as Formspree. Without it, the form opens the visitor's email app.
 
+Cloudflare Turnstile keeps bots out. Turn it on in this order, so no real messages are refused in between:
+
+1. Set `PUBLIC_TURNSTILE_SITE_KEY` to the site key in Render, and wait for the site to redeploy.
+2. Paste the secret key into Formspree's CAPTCHA settings. It never goes in this repo or in Render.
+
 ## Deploy
 
 Merging to `main` deploys the site once the GitHub checks pass. If they fail, the current site stays up.

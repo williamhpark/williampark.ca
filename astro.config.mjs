@@ -1,8 +1,10 @@
 import { defineConfig } from 'astro/config';
 import { loadEnv } from 'vite';
 
-const endpoint = loadEnv('production', process.cwd(), 'PUBLIC_')['PUBLIC_FORM_ENDPOINT'];
+const env = loadEnv('production', process.cwd(), 'PUBLIC_');
+const endpoint = env['PUBLIC_FORM_ENDPOINT'];
 const formOrigins = endpoint ? ` ${new URL(endpoint).origin} https://dns.google` : '';
+const turnstile = env['PUBLIC_TURNSTILE_SITE_KEY'] ? ['https://challenges.cloudflare.com'] : [];
 
 export default defineConfig({
   site: 'https://williampark.ca',
@@ -13,10 +15,12 @@ export default defineConfig({
         "default-src 'self'",
         `connect-src 'self'${formOrigins}`,
         "img-src 'self' data:",
+        `frame-src ${turnstile[0] ?? "'none'"}`,
         "object-src 'none'",
         "base-uri 'none'",
         "form-action 'self'",
       ],
+      scriptDirective: { resources: ["'self'", ...turnstile] },
     },
   },
 });

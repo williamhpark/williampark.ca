@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "dev:projects": "PUBLIC_SHOW_PROJECTS=true astro dev",
     "build": "astro build",
-    "build:test": "PUBLIC_SHOW_PROJECTS=true PUBLIC_FORM_ENDPOINT=https://forms.example/f/test astro build --outDir dist-test",
+    "build:test": "PUBLIC_SHOW_PROJECTS=true PUBLIC_FORM_ENDPOINT=https://forms.example/f/test PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA astro build --outDir dist-test",
     "preview": "astro preview",
     "format": "prettier --write .",
     "check": "prettier --check . && astro check && vitest run && npm run build && npm run build:test && playwright test"
