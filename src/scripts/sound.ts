@@ -1,45 +1,41 @@
-const SAVED = 'sound';
+const MUTED = 'muted';
+const AWAKE_FOR = 120;
 
 export class Sound {
-  private wanted = true;
-  private audio: AudioContext | undefined;
-  private master: GainNode | undefined;
+  on = true;
+  private unlocked = false;
+  private hum: ConstantSourceNode | undefined;
+  private readonly audio = new AudioContext();
+  private readonly master = this.audio.createGain();
   private readonly last = new Map<string, number>();
 
-  constructor(private readonly onChange: (audible: boolean) => void) {
+  constructor() {
     try {
-      this.wanted = localStorage.getItem(SAVED) !== 'off';
+      this.on = !sessionStorage.getItem(MUTED);
     } catch {}
-  }
-
-  get audible() {
-    return this.wanted && this.audio?.state === 'running';
+    this.master.connect(this.audio.destination);
+    this.setVolume();
+    this.keepAwake();
   }
 
   unlock() {
-    if (!this.audio) {
-      this.audio = new AudioContext();
-      this.master = this.audio.createGain();
-      this.master.connect(this.audio.destination);
-      this.audio.addEventListener('statechange', () => this.onChange(this.audible));
-      this.setVolume();
-    }
+    this.unlocked = true;
     if (this.audio.state !== 'running') void this.audio.resume();
+    this.keepAwake();
   }
 
-  /** Muting turns the volume down. Suspending the audio instead makes it slow to come back. */
   toggle() {
-    this.wanted = !this.audible;
-    if (this.wanted) this.unlock();
+    this.on = !this.on;
     this.setVolume();
-    this.onChange(this.audible);
     try {
-      localStorage.setItem(SAVED, this.wanted ? 'on' : 'off');
+      if (this.on) sessionStorage.removeItem(MUTED);
+      else sessionStorage.setItem(MUTED, 'yes');
     } catch {}
+    return this.on;
   }
 
   play(name: string, volume: number, make: (audio: AudioContext, output: AudioNode) => void) {
-    if (!this.wanted || !this.audio || !this.master) return;
+    if (!this.on || !(this.unlocked || this.audio.state === 'running')) return;
     const now = this.audio.currentTime;
     if (now - (this.last.get(name) ?? -1) < 0.06) return;
     this.last.set(name, now);
@@ -49,7 +45,17 @@ export class Sound {
     make(this.audio, output);
   }
 
+  // Browsers switch the speakers off after about 30 silent seconds, and are slow to switch them
+  // back on. A signal too quiet to hear prevents that, but only for a while, to save battery.
+  private keepAwake() {
+    this.hum?.stop();
+    this.hum = new ConstantSourceNode(this.audio, { offset: 0.00001 });
+    this.hum.connect(this.audio.destination);
+    this.hum.start();
+    this.hum.stop(this.audio.currentTime + AWAKE_FOR);
+  }
+
   private setVolume() {
-    if (this.audio) this.master?.gain.setValueAtTime(this.wanted ? 1 : 0, this.audio.currentTime);
+    this.master.gain.setValueAtTime(this.on ? 1 : 0, this.audio.currentTime);
   }
 }

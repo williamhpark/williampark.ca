@@ -200,17 +200,21 @@ test('muting is silent, and unmuting works straight away', async ({ page }) => {
   await page.addInitScript(() => {
     const connect = AudioNode.prototype.connect as (this: AudioNode, to: AudioNode) => AudioNode;
     const heard = { loudest: 0, asleep: false };
+    const mix = new Map<BaseAudioContext, AnalyserNode>();
     Object.assign(window, { heard });
     AudioNode.prototype.connect = function (this: AudioNode, target: AudioNode) {
       if (target instanceof AudioDestinationNode) {
-        const ear = this.context.createAnalyser();
-        const wave = new Float32Array(ear.fftSize);
+        const known = mix.get(this.context);
+        const ear = known ?? this.context.createAnalyser();
+        mix.set(this.context, ear);
         connect.call(this, ear);
-        setInterval(() => {
-          if (this.context.state !== 'running') heard.asleep = true;
-          ear.getFloatTimeDomainData(wave);
-          heard.loudest = Math.max(heard.loudest, ...wave.map(Math.abs));
-        }, 10);
+        const wave = new Float32Array(ear.fftSize);
+        if (!known)
+          setInterval(() => {
+            if (this.context.state !== 'running') heard.asleep = true;
+            ear.getFloatTimeDomainData(wave);
+            heard.loudest = Math.max(heard.loudest, ...wave.map(Math.abs));
+          }, 10);
       }
       return connect.call(this, target);
     } as typeof AudioNode.prototype.connect;
@@ -234,6 +238,7 @@ test('muting is silent, and unmuting works straight away', async ({ page }) => {
   await honk.click();
   const muted = await listen();
   expect(muted.loudest).toBeLessThan(0.001);
+  expect(muted.loudest, 'browsers switch the speakers off after true silence').toBeGreaterThan(0);
   expect(muted.asleep, 'sleeping audio is slow to wake on real devices').toBe(false);
 
   await sound.click();
@@ -257,8 +262,6 @@ test('one sound switch covers every page', async ({ page }) => {
   const heard = page.locator('html[data-sounds]');
   const sound = page.getByRole('button', { name: 'Sound' });
   await sound.click();
-  await expect(sound).toHaveAttribute('aria-pressed', 'true');
-  await sound.click();
   await expect(sound).toHaveAttribute('aria-pressed', 'false');
   await page.getByRole('button', { name: 'Break one' }).click();
   await expect(page.locator('#fleet-status')).toContainText('stopped responding');
@@ -271,30 +274,50 @@ test('one sound switch covers every page', async ({ page }) => {
   await expect(heard).toHaveCount(1);
 });
 
-test('after a refresh, the sound switch only shows on once sound can play', async ({ page }) => {
+test('sound is on when someone arrives, and starts with their first click', async ({ page }) => {
+  await page.addInitScript(() => {
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (when?: number) {
+      document.documentElement.dataset['sounds'] = 'yes';
+      start.call(this, when);
+    };
+  });
   await page.goto('/#fun');
   await page.reload();
-  const sound = page.getByRole('button', { name: 'Sound' });
-  await expect(sound).toHaveAttribute('aria-pressed', 'false');
-  await sound.click();
-  await expect(sound).toHaveAttribute('aria-pressed', 'true');
-
-  await page.reload();
-  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('button', { name: 'Sound' })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Strum' }).click();
-  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('html')).toHaveAttribute('data-sounds', 'yes');
 });
 
-test('a muted visitor stays muted after a refresh', async ({ page }) => {
+test('the sound switch changes at once, even if the speakers are slow to start', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    AudioContext.prototype.resume = () => new Promise(() => {});
+    Object.defineProperty(AudioContext.prototype, 'state', { get: () => 'suspended' });
+  });
   await page.goto('/#fun');
   const sound = page.getByRole('button', { name: 'Sound' });
-  await sound.click();
-  await expect(sound).toHaveAttribute('aria-pressed', 'true');
-  await sound.click();
+  for (const pressed of ['false', 'true']) {
+    await sound.click();
+    await expect(sound).toHaveAttribute('aria-pressed', pressed, { timeout: 300 });
+  }
+});
+
+test('muting lasts through a refresh, but not into the next visit', async ({ page, context }) => {
+  await page.goto('/#fun');
+  await page.getByRole('button', { name: 'Sound' }).click();
   await page.reload();
-  await page.getByRole('button', { name: 'Strum' }).click();
-  await page.waitForTimeout(300);
-  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('button', { name: 'Sound' })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
+  const nextVisit = await context.newPage();
+  await nextVisit.goto('/#fun');
+  await expect(nextVisit.getByRole('button', { name: 'Sound' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
 });
 
 test('a breaking machine makes a sound', async ({ page }) => {
