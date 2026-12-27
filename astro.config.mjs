@@ -1,0 +1,22 @@
+import { defineConfig } from 'astro/config';
+import { loadEnv } from 'vite';
+
+const endpoint = loadEnv('production', process.cwd(), 'PUBLIC_')['PUBLIC_FORM_ENDPOINT'];
+const formOrigin = endpoint ? ` ${new URL(endpoint).origin}` : '';
+
+export default defineConfig({
+  site: 'https://williampark.ca',
+  vite: { build: { assetsInlineLimit: 0 } },
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        `connect-src 'self'${formOrigin}`,
+        "img-src 'self' data:",
+        "object-src 'none'",
+        "base-uri 'none'",
+        "form-action 'self'",
+      ],
+    },
+  },
+});
