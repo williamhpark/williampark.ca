@@ -28,7 +28,8 @@ const reset = find('#reset');
 const problem = find('#problem');
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
 
-const sound = new Sound();
+const soundSwitch = find('#sound');
+const sound = new Sound((audible) => soundSwitch.setAttribute('aria-pressed', String(audible)));
 const work: WorkScene = new WorkScene(
   (status) => {
     find('#fleet-status').textContent = status;
@@ -73,7 +74,6 @@ const players: Partial<Record<SceneId, Player>> = {
 const gpuPlayer = play(find('#work [data-demo=gpus] canvas'), gpus);
 let demo: 'machines' | 'gpus' = 'machines';
 
-/** Runs whichever work demo is showing, and only while the work page is open. */
 function runDemo(open: boolean) {
   for (const [name, player] of [
     ['machines', players.work!],
@@ -134,9 +134,16 @@ find('#school canvas').addEventListener('keydown', (event) => {
   const { student } = school.campus;
   act('school', () => school.campus.walkTo({ x: student.x + step[0], y: student.y + step[1] }))();
 });
-onClick('#sound', () => find('#sound').setAttribute('aria-pressed', String(sound.toggle())));
+onClick('#sound', () => sound.toggle());
 for (const event of ['click', 'pointerdown', 'pointerup', 'keydown'])
-  document.addEventListener(event, () => sound.unlock(), { capture: true });
+  document.addEventListener(
+    event,
+    ({ target }) => {
+      // The switch turns sound on by itself. Unlocking first would make it turn sound off.
+      if (!soundSwitch.contains(target as Node)) sound.unlock();
+    },
+    { capture: true },
+  );
 onClick(
   '#strum',
   act('fun', () => fun.strum()),

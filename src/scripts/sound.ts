@@ -1,16 +1,27 @@
-/** The one place sound is switched on or off. Every scene plays through it. */
+const SAVED = 'sound';
+
 export class Sound {
-  on = true;
+  private wanted = true;
   private audio: AudioContext | undefined;
   private master: GainNode | undefined;
   private readonly last = new Map<string, number>();
 
-  /** Browsers only allow sound after a click, tap, or key press, so call this from one. */
+  constructor(private readonly onChange: (audible: boolean) => void) {
+    try {
+      this.wanted = localStorage.getItem(SAVED) !== 'off';
+    } catch {}
+  }
+
+  get audible() {
+    return this.wanted && this.audio?.state === 'running';
+  }
+
   unlock() {
     if (!this.audio) {
       this.audio = new AudioContext();
       this.master = this.audio.createGain();
       this.master.connect(this.audio.destination);
+      this.audio.addEventListener('statechange', () => this.onChange(this.audible));
       this.setVolume();
     }
     if (this.audio.state !== 'running') void this.audio.resume();
@@ -18,14 +29,17 @@ export class Sound {
 
   /** Muting turns the volume down. Suspending the audio instead makes it slow to come back. */
   toggle() {
-    this.on = !this.on;
+    this.wanted = !this.audible;
+    if (this.wanted) this.unlock();
     this.setVolume();
-    return this.on;
+    this.onChange(this.audible);
+    try {
+      localStorage.setItem(SAVED, this.wanted ? 'on' : 'off');
+    } catch {}
   }
 
-  /** Plays something, unless sound is off or the same thing has only just played. */
   play(name: string, volume: number, make: (audio: AudioContext, output: AudioNode) => void) {
-    if (!this.on || !this.audio || !this.master) return;
+    if (!this.wanted || !this.audio || !this.master) return;
     const now = this.audio.currentTime;
     if (now - (this.last.get(name) ?? -1) < 0.06) return;
     this.last.set(name, now);
@@ -36,6 +50,6 @@ export class Sound {
   }
 
   private setVolume() {
-    if (this.audio) this.master?.gain.setValueAtTime(this.on ? 1 : 0, this.audio.currentTime);
+    if (this.audio) this.master?.gain.setValueAtTime(this.wanted ? 1 : 0, this.audio.currentTime);
   }
 }

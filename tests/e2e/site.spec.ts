@@ -97,7 +97,6 @@ test('William’s picture loads on every page', async ({ page }) => {
     await expect
       .poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth))
       .toBeGreaterThan(0);
-    // A picture that changes height as it loads would restart the scene below it.
     const box = (await picture.boundingBox())!;
     expect(Math.round(box.height)).toBe(Math.round(box.width));
   }
@@ -174,7 +173,7 @@ test('key words in the headings light up on hover', async ({ page }) => {
 
 test('geese honk out loud when tapped, unless the sound is off', async ({ page }) => {
   await page.addInitScript(() => {
-    Math.random = () => 0.5; // Puts every goose in one known spot.
+    Math.random = () => 0.5;
     const start = OscillatorNode.prototype.start;
     OscillatorNode.prototype.start = function (when) {
       const { dataset } = document.documentElement;
@@ -199,7 +198,6 @@ test('geese honk out loud when tapped, unless the sound is off', async ({ page }
 
 test('muting is silent, and unmuting works straight away', async ({ page }) => {
   await page.addInitScript(() => {
-    // Listens to whatever reaches the speakers, and notes any time audio is put to sleep.
     const connect = AudioNode.prototype.connect as (this: AudioNode, to: AudioNode) => AudioNode;
     const heard = { loudest: 0, asleep: false };
     Object.assign(window, { heard });
@@ -259,6 +257,8 @@ test('one sound switch covers every page', async ({ page }) => {
   const heard = page.locator('html[data-sounds]');
   const sound = page.getByRole('button', { name: 'Sound' });
   await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+  await sound.click();
   await expect(sound).toHaveAttribute('aria-pressed', 'false');
   await page.getByRole('button', { name: 'Break one' }).click();
   await expect(page.locator('#fleet-status')).toContainText('stopped responding');
@@ -269,6 +269,32 @@ test('one sound switch covers every page', async ({ page }) => {
   await sound.click();
   await page.getByRole('button', { name: 'Strum' }).click();
   await expect(heard).toHaveCount(1);
+});
+
+test('after a refresh, the sound switch only shows on once sound can play', async ({ page }) => {
+  await page.goto('/#fun');
+  await page.reload();
+  const sound = page.getByRole('button', { name: 'Sound' });
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+
+  await page.reload();
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await page.getByRole('button', { name: 'Strum' }).click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('a muted visitor stays muted after a refresh', async ({ page }) => {
+  await page.goto('/#fun');
+  const sound = page.getByRole('button', { name: 'Sound' });
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+  await sound.click();
+  await page.reload();
+  await page.getByRole('button', { name: 'Strum' }).click();
+  await page.waitForTimeout(300);
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
 });
 
 test('a breaking machine makes a sound', async ({ page }) => {
@@ -305,7 +331,7 @@ test('the campus buttons walk the student and honk a goose', async ({ page }) =>
 });
 
 test('the arrow keys walk the student across campus', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' }); // Nothing else moves on its own.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#school');
   await page.evaluate(() => document.fonts.ready);
   const canvas = page.locator('#school canvas');
