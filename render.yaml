@@ -24,3 +24,5 @@ services:
     envVars:
       - key: PUBLIC_FORM_ENDPOINT
         sync: false
+      - key: PUBLIC_SHOW_PROJECTS
+        value: 'false'

@@ -1,4 +1,6 @@
-import { email as address, greeting, prompts, type SceneId } from '../data/prompts';
+import { email as address, greeting, prompts as shown, type SceneId } from '../data/prompts';
+import { showProjects } from '../data/flags';
+import { withProjects } from '../data/projects';
 import { isStill, play, type Player } from './canvas';
 import { FunScene } from './fun';
 import { GpuScene } from './gpus';
@@ -16,6 +18,7 @@ const find = <T extends Element = HTMLElement>(selector: string) => {
 };
 const onClick = (id: string, action: () => void) => find(id).addEventListener('click', action);
 
+const prompts = showProjects ? withProjects(shown) : shown;
 const stage = find('#stage');
 const chat = find('#chat');
 const log = find('#log');

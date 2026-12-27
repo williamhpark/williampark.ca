@@ -1,4 +1,4 @@
-export type SceneId = 'work' | 'school' | 'fun' | 'contact';
+export type SceneId = 'work' | 'school' | 'projects' | 'fun' | 'contact';
 
 export interface Prompt {
   id: SceneId;
