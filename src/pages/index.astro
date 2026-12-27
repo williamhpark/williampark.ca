@@ -237,7 +237,12 @@ const links = [
         <ul>
           {links.map(({ name, detail, href }) => (
             <li>
-              <a class="reveal" href={href}>
+              <a
+                class="reveal"
+                href={href}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel={href.startsWith('http') ? 'noopener' : undefined}
+              >
                 {name}
                 <span>{detail}</span>
               </a>
