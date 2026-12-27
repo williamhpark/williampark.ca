@@ -152,6 +152,27 @@ test('clicking GPUs swaps in the GPU demo, and back', async ({ page }) => {
   await expect(page.locator('#fleet-status')).toContainText('machines working');
 });
 
+for (const [width, height] of [
+  [1280, 600],
+  [1366, 625],
+  [1440, 700],
+  [1512, 830],
+] as const)
+  test(`every page fits a ${width}×${height} laptop window without scrolling`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    const overflow = () =>
+      page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+    for (const id of ['', 'work', 'school', 'fun', 'contact']) {
+      await page.goto('about:blank');
+      await page.goto(`/#${id}`);
+      expect(await overflow(), id || 'home').toBeLessThanOrEqual(0);
+    }
+    await page.goto('about:blank');
+    await page.goto('/#work');
+    await page.getByRole('button', { name: 'GPUs' }).click();
+    expect(await overflow(), 'gpus').toBeLessThanOrEqual(0);
+  });
+
 test('key words in the headings light up on hover', async ({ page }) => {
   const words = {
     '': ['William Park', 'software engineer', 'Seattle'],

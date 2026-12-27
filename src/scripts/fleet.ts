@@ -37,8 +37,9 @@ export class Fleet {
       timer: 0,
     }));
     const mixes = [[3, 2], [2, 2, 1], [4], [1, 3, 1], [2, 4], [3, 1], [1, 2, 3]];
-    this.machines.forEach((_, i) => {
-      for (const size of mixes[(i * 5) % mixes.length]!) this.jobs.push({ size, machine: i });
+    this.machines.forEach(({ rack }, i) => {
+      for (const size of mixes[(i * 5 + rack) % mixes.length]!)
+        this.jobs.push({ size, machine: i });
     });
   }
 
