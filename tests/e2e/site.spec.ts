@@ -122,6 +122,21 @@ test('William’s picture stays the same whatever happens', async ({ page }) => 
   expect(await picture.getAttribute('src')).toBe(before);
 });
 
+test('the floating sound button never covers another button in the chat', async ({ page }) => {
+  for (const width of [320, 390, 740]) {
+    await page.setViewportSize({ width, height: 640 });
+    for (const id of ['work', 'school', 'fun']) {
+      await page.goto('about:blank');
+      await page.goto(`/#${id}`);
+      const sound = (await page.locator('#sound').boundingBox())!;
+      for (const button of await page.locator('#chat button:visible:not(#sound)').all()) {
+        const { x, width: size } = (await button.boundingBox())!;
+        expect(x + size, `${await button.innerText()} at ${width}`).toBeLessThanOrEqual(sound.x);
+      }
+    }
+  }
+});
+
 test('hidden link details leave no gap on a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/#contact');
