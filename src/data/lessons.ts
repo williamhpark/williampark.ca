@@ -1,13 +1,10 @@
-/** How much training each answer below takes, as a share of the whole run. */
 export const STAGES = [0, 0.12, 0.3, 0.5, 0.7, 0.9];
 
 export interface Lesson {
   question: string;
-  /** One answer per stage, from nonsense to expert. */
   answers: [string, string, string, string, string, string];
 }
 
-/** What the AI in the GPU demo learns, one lesson per training run. */
 export const lessons: Lesson[] = [
   {
     question: 'What is a goose?',

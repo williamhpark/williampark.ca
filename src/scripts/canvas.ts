@@ -3,6 +3,13 @@ export interface Point {
   y: number;
 }
 
+export interface Box extends Point {
+  width: number;
+  height: number;
+}
+
+export const FONT = "'Hanken Grotesk Variable', sans-serif";
+
 export interface Frame {
   ctx: CanvasRenderingContext2D;
   width: number;
@@ -13,7 +20,6 @@ export interface Frame {
 
 export interface Scene {
   resize(width: number, height: number, still: boolean): void;
-  /** Returns true while it still needs frames, even when motion is reduced. */
   draw(frame: Frame): boolean;
   press?(point: Point): void;
   move?(point: Point): void;
@@ -57,8 +63,8 @@ export function play(canvas: HTMLCanvasElement, scene: Scene): Player {
     const dt = Math.min(0.033, last ? (now - last) / 1000 : 0.016);
     last = now;
     ctx.clearRect(0, 0, width, height);
-    const busy = scene.draw({ ctx, width, height, dt, still: isStill() });
-    if (busy || !isStill()) request = requestAnimationFrame(tick);
+    const needsFrames = scene.draw({ ctx, width, height, dt, still: isStill() });
+    if (needsFrames || !isStill()) request = requestAnimationFrame(tick);
   };
 
   const wake = () => {

@@ -14,16 +14,11 @@ export type FleetEvent = 'broke' | 'placed' | 'recovered';
 
 export interface Job {
   size: number;
-  /** Undefined while the job waits for a machine. */
   machine: number | undefined;
 }
 
 const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 
-/**
- * Racks of machines running jobs of different sizes. When a machine goes silent, its jobs
- * stall until the failure is noticed, then restart on whichever machines have room.
- */
 export class Fleet {
   readonly machines: Machine[];
   readonly jobs: Job[] = [];
@@ -86,12 +81,12 @@ export class Fleet {
     return true;
   }
 
-  breakRandom(random = Math.random) {
-    return this.break(this.pickUp(random));
+  breakRandom() {
+    this.break(this.randomWorking());
   }
 
   breakRack(random = Math.random) {
-    const rack = this.machines[this.pickUp(random)]?.rack;
+    const rack = this.machines[this.randomWorking(random)]?.rack;
     this.machines.forEach((machine, i) => {
       if (machine.rack === rack) this.break(i);
     });
@@ -144,7 +139,7 @@ export class Fleet {
     return best;
   }
 
-  private pickUp(random: () => number) {
+  private randomWorking(random = Math.random) {
     const up = this.machines.flatMap(({ state }, i) => (state === 'up' ? [i] : []));
     return up[Math.floor(random() * up.length)] ?? -1;
   }

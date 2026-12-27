@@ -45,7 +45,6 @@ h2 {
   font-size: clamp(32px, 3.6vw, 48px);
 }
 
-/* A highlighter that sweeps across key words in a heading. */
 mark {
   color: inherit;
   background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 60% / 0 78%;
@@ -316,7 +315,6 @@ h3 {
   opacity: 0.8;
 }
 
-/* Room for the longest answer, so the GPUs below never jump. */
 #pupil-answer {
   min-height: 2.6em;
   font-size: 22px;
@@ -549,7 +547,6 @@ textarea {
     min-height: 0;
   }
 
-  /* The chat sits below the picture here, so keep the switch within reach. */
   #sound {
     position: fixed;
     right: 16px;
@@ -559,7 +556,6 @@ textarea {
     color: var(--ink);
   }
 
-  /* These pages make no sound, and the switch would crowd the form. */
   #stage[data-scene='home'] ~ #chat #sound,
   #stage[data-scene='projects'] ~ #chat #sound,
   #stage[data-scene='contact'] ~ #chat #sound {

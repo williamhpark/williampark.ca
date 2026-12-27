@@ -1,10 +1,5 @@
-/** A goose honk made from scratch: a buzzy note that breaks upwards, shaped like a voice. */
-export function honk(
-  audio: BaseAudioContext,
-  output: AudioNode,
-  pitch = 1,
-  at = audio.currentTime,
-) {
+export function honk(audio: BaseAudioContext, output: AudioNode, pitch: number) {
+  const at = audio.currentTime;
   const end = at + 0.42;
   const voice = audio.createOscillator();
   voice.type = 'sawtooth';

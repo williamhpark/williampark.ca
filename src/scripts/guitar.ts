@@ -1,9 +1,8 @@
 import type { Sound } from './sound';
 
-/** Standard tuning, high E to low E. */
 const TUNING = [329.63, 246.94, 196, 146.83, 110, 82.41];
 
-/** Karplus-Strong: a burst of noise, repeatedly averaged, sounds like a plucked string. */
+// Karplus-Strong string synthesis.
 export function pluck(sound: Sound, string: number) {
   const frequency = TUNING[string];
   if (!frequency) return;

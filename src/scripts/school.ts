@@ -1,10 +1,9 @@
 import { Campus, type Goose } from './campus';
-import type { Frame, Point, Scene } from './canvas';
+import { FONT, type Frame, type Point, type Scene } from './canvas';
 
 const DARK = '#2b2622';
 const CREAM = '#f7f1e4';
 const GOOSE = 0.52;
-const FONT = "'Hanken Grotesk Variable', sans-serif";
 
 export class SchoolScene implements Scene {
   campus = new Campus(400, 300, 1);
@@ -77,7 +76,6 @@ export class SchoolScene implements Scene {
     ctx.lineTo(0, h + 1);
     ctx.fill();
 
-    // The path widens as it comes towards you.
     ctx.fillStyle = '#e3cf9d';
     const near = 26 * unit;
     const far = 13 * unit;
@@ -200,7 +198,6 @@ export class SchoolScene implements Scene {
     ctx.scale(size, size);
     this.drawShadow(ctx, 44);
 
-    // A paper bag on its side.
     shape('#c99a62', [
       [-46, -24],
       [-14, -27],
@@ -219,7 +216,6 @@ export class SchoolScene implements Scene {
       [-22, -12],
     ]);
 
-    // The geese finish the apple first, then the sandwich.
     if (lunch.left > 3) {
       circle('#d8392b', 34, -8, 9);
       circle('#ee6a55', 31, -11, 2.5);

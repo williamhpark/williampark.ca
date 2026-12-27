@@ -1,15 +1,9 @@
-import type { Frame, Point, Scene } from './canvas';
+import { FONT, type Box, type Frame, type Point, type Scene } from './canvas';
 import type { FleetEvent } from './fleet';
 import { GPUS_PER_MACHINE, Training } from './training';
 
-const FONT = "'Hanken Grotesk Variable', sans-serif";
 const TOP = 44;
 const ACROSS = GPUS_PER_MACHINE / 2;
-
-interface Box extends Point {
-  width: number;
-  height: number;
-}
 
 export class GpuScene implements Scene {
   training = new Training(1);
@@ -52,7 +46,6 @@ export class GpuScene implements Scene {
 
     const working = training.phase === 'training';
     this.time += dt;
-    // Every chip brightens and dims together, because they really do work in step.
     const beat = still ? 0.8 : 0.5 + 0.5 * Math.sin(this.time * 7);
     const target = working ? 0.45 + 0.55 * beat : training.phase === 'done' ? 1 : 0.12;
     this.glow += (target - this.glow) * (still ? 1 : 1 - Math.exp(-dt * 14));

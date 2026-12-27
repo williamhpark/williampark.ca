@@ -6,7 +6,6 @@ export interface Project {
   links: { label: string; href: string }[];
 }
 
-/** Placeholders to replace with real projects. A project needs at least one link. */
 export const projects: Project[] = [
   {
     name: 'Project 1',
@@ -32,7 +31,6 @@ const prompt: Prompt = {
   answer: 'A few side projects. These are the ones he’d want you to see first.',
 };
 
-/** Adds the projects prompt after work and school. */
 export const withProjects = (prompts: Prompt[]) => [
   ...prompts.slice(0, 2),
   prompt,
