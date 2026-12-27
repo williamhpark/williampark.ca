@@ -249,15 +249,18 @@ const links = [
 
     <aside id="chat" aria-label="Chat with William’s agent">
       <header>
-        <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
-          <path class="legs" d="M2 16h6M2 24h6M2 32h6M40 16h6M40 24h6M40 32h6"></path>
-          <rect x="7" y="7" width="34" height="34" rx="8"></rect>
-          <g class="eyes">
-            <circle cx="18" cy="22" r="2.6"></circle>
-            <circle cx="30" cy="22" r="2.6"></circle>
-          </g>
-          <path class="mouth" d="M20 29q4 4 8 0"></path>
-        </svg>
+        <button type="button" id="agent" aria-label="Make the agent wink">
+          <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+            <path class="legs" d="M2 16h6M2 24h6M2 32h6M40 16h6M40 24h6M40 32h6"></path>
+            <rect x="7" y="7" width="34" height="34" rx="8"></rect>
+            <g class="eyes">
+              <circle cx="18" cy="22" r="2.6"></circle>
+              <circle class="open" cx="30" cy="22" r="2.6"></circle>
+              <path class="wink" d="M26.5 22.5q3.5-3 7 0"></path>
+            </g>
+            <path class="mouth" d="M20 29q4 4 8 0"></path>
+          </svg>
+        </button>
         <div class="controls">
           <button type="button" id="reset" hidden>
             Clear chat

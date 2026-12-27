@@ -359,9 +359,31 @@ canvas {
   min-height: 48px;
 }
 
-#chat header > svg {
+#agent {
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+}
+
+#agent svg {
+  display: block;
   fill: var(--pine);
   stroke-linecap: round;
+}
+
+.wink {
+  display: none;
+  fill: none;
+  stroke: var(--pine);
+  stroke-width: 2.4;
+}
+
+#agent[data-winking] .wink {
+  display: inline;
+}
+
+#agent[data-winking] .open {
+  display: none;
 }
 
 #chat rect {
