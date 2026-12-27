@@ -435,6 +435,18 @@ test('the message form explains what is missing', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('Write a message');
 });
 
+test('the agent winks when clicked, and then opens its eye again', async ({ page }) => {
+  await page.goto('/');
+  const wink = page.locator('#agent .wink');
+  const open = page.locator('#agent .open');
+  await expect(wink).toBeHidden();
+  await page.getByRole('button', { name: 'Make the agent wink' }).click();
+  await expect(wink).toBeVisible();
+  await expect(open).toBeHidden();
+  await expect(open).toBeVisible();
+  await expect(wink).toBeHidden();
+});
+
 test('clearing the chat goes back to the beginning', async ({ page }) => {
   await page.goto('/#fun');
   await page.getByRole('button', { name: 'Clear chat' }).click();

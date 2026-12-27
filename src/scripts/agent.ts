@@ -198,6 +198,14 @@ list.addEventListener('click', (event) => {
 reset.addEventListener('click', clearChat);
 onClick('#back', () => writing(false));
 
+const agent = find('#agent');
+let winking = 0;
+onClick('#agent', () => {
+  clearTimeout(winking);
+  agent.dataset['winking'] = '';
+  winking = window.setTimeout(() => delete agent.dataset['winking'], 450);
+});
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(form);
