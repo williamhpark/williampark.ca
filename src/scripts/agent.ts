@@ -6,8 +6,9 @@ import type { FleetEvent } from './fleet';
 import { FunScene } from './fun';
 import { GpuScene } from './gpus';
 import { honk } from './honk';
+import { humanToken } from './human';
 import { machineSound } from './machines';
-import { acceptsEmail, cannotReceive, mailto, problemWith, send } from './message';
+import { acceptsEmail, cannotReceive, mailto, problemWith, send, type Message } from './message';
 import { SchoolScene } from './school';
 import { Sound } from './sound';
 import { WorkScene } from './work';
@@ -32,6 +33,7 @@ const form = find<HTMLFormElement>('#message');
 const reset = find('#reset');
 const problem = find('#problem');
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
 const soundSwitch = find('#sound');
 const sound = new Sound((audible) => soundSwitch.setAttribute('aria-pressed', String(audible)));
@@ -219,20 +221,22 @@ form.addEventListener('submit', (event) => {
   void deliver(message);
 });
 
-async function deliver(message: { email: string; note: string }) {
+async function failureSending(message: Message) {
+  if (!(await acceptsEmail(message.email))) return cannotReceive(message.email);
+  const token = siteKey && (await humanToken(find('#human'), siteKey));
+  if (siteKey && !token)
+    return `The check that you’re a person didn’t work. Try again, or email ${address}.`;
+  if (!(await send(endpoint!, message, token)))
+    return `That didn’t go through. Try again, or email ${address}.`;
+  return '';
+}
+
+async function deliver(message: Message) {
   const button = find<HTMLButtonElement>('#send');
   button.disabled = true;
-  if (!(await acceptsEmail(message.email))) {
-    button.disabled = false;
-    problem.textContent = cannotReceive(message.email);
-    return;
-  }
-  const sent = await send(endpoint!, message);
+  problem.textContent = await failureSending(message);
   button.disabled = false;
-  if (!sent) {
-    problem.textContent = `That didn’t go through. Try again, or email ${address}.`;
-    return;
-  }
+  if (problem.textContent) return;
   say(message.note, 'visitor');
   say(`Sent. William will reply to ${message.email}.`);
   form.reset();

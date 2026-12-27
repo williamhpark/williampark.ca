@@ -511,6 +511,7 @@ textarea {
   color: #a3321a;
 }
 
+#human:empty,
 #problem:empty {
   display: none;
 }

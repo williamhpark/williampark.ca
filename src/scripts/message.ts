@@ -64,12 +64,16 @@ export function mailto(to: string, { email, note }: Message): string {
   return `mailto:${to}?subject=${subject}&body=${encodeURIComponent(`${note}\n\nReply to: ${email}`)}`;
 }
 
-export async function send(endpoint: string, message: Message): Promise<boolean> {
+export async function send(endpoint: string, message: Message, token?: string): Promise<boolean> {
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ email: message.email, message: message.note }),
+      body: JSON.stringify({
+        email: message.email,
+        message: message.note,
+        'cf-turnstile-response': token,
+      }),
     });
     return response.ok;
   } catch {
