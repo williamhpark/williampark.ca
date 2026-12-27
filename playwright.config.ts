@@ -6,7 +6,7 @@ export default defineConfig({
   webServer: [
     { command: 'node tests/serve.mjs dist 4321', port: 4321, reuseExistingServer: true },
     {
-      command: 'node tests/serve.mjs dist-projects 4322',
+      command: 'node tests/serve.mjs dist-test 4322',
       port: 4322,
       reuseExistingServer: true,
     },
