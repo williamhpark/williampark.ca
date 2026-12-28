@@ -8,7 +8,7 @@ export interface Prompt {
 }
 
 export const greeting = 'Hi, I’m William’s agent. Pick from one of the prompts below.';
-export const email = 'william.park@uwaterloo.ca';
+export const email = 'william.h.park@gmail.com';
 
 export const prompts: Prompt[] = [
   {
