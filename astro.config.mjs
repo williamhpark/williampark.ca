@@ -7,7 +7,7 @@ const formOrigins = endpoint ? ` ${new URL(endpoint).origin} https://dns.google`
 const turnstile = env['PUBLIC_TURNSTILE_SITE_KEY'] ? ['https://challenges.cloudflare.com'] : [];
 
 export default defineConfig({
-  site: 'https://williampark.ca',
+  site: 'https://www.williampark.ca',
   vite: { build: { assetsInlineLimit: 0 } },
   security: {
     csp: {

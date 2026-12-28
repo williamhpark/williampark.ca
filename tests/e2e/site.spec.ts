@@ -89,6 +89,13 @@ test('the page only allows its own scripts and connections', async ({ page }) =>
   expect(policy).not.toContain('unsafe');
 });
 
+test('search engines get the address that doesn’t redirect', async ({ page }) => {
+  await page.goto('/');
+  const address = 'https://www.williampark.ca/';
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', address);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', address);
+});
+
 test('William’s picture loads on every page', async ({ page }) => {
   for (const id of ['home', 'work', 'school', 'fun', 'contact']) {
     await page.goto('about:blank');
