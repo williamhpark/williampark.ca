@@ -8,6 +8,7 @@ const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
   '.css': 'text/css',
+  '.mp4': 'video/mp4',
   '.png': 'image/png',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',

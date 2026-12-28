@@ -254,9 +254,51 @@ h3 {
 }
 
 .toys button:hover,
+#watch:hover,
 #reset:hover,
 #sound:hover {
   background: rgb(128 150 140 / 0.22);
+}
+
+#watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid currentColor;
+  border-radius: 22px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+#watch svg {
+  fill: currentColor;
+}
+
+#video {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-align: center;
+}
+
+#video::backdrop {
+  background: rgb(10 18 28 / 0.86);
+}
+
+#video video {
+  display: block;
+  width: min(92vw, 45svh);
+  height: auto;
+  margin-bottom: 14px;
+  border-radius: 14px;
 }
 
 #pupil {
@@ -643,7 +685,7 @@ textarea {
 @media (scripting: none) {
   #chat,
   .picture,
-  .toys {
+  .toys button {
     display: none;
   }
 }
