@@ -166,6 +166,8 @@ function show(scene: SceneId | 'home') {
   stage.dataset['scene'] = scene;
   document.querySelectorAll<HTMLElement>('#stage > section').forEach((section) => {
     section.hidden = section.id !== scene;
+    // Not an h1, because without JavaScript every section shows at once.
+    section.querySelector('h2')?.setAttribute('aria-level', section.hidden ? '2' : '1');
   });
   run(players, scene);
   run(demos, scene === 'work' ? demo : undefined);

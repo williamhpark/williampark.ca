@@ -23,7 +23,8 @@ for (const { id, question, answer } of prompts) {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.getByRole('button', { name: question }).click();
     await expect(page.getByRole('heading', { name: headings[id]! })).toBeInViewport();
-    await expect(page.getByRole('heading', { level: 1 })).toBeHidden();
+    await expect(page.locator('#home')).toBeHidden();
+    await expect(page.locator('h1:visible, [aria-level="1"]:visible')).toHaveText(headings[id]!);
     await expect(page.getByRole('log')).toContainText(answer);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
