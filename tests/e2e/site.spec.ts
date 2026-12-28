@@ -120,6 +120,21 @@ test('the tab icon and home screen icon load', async ({ page }) => {
   }
 });
 
+test('shared links have a preview picture of the size they promise', async ({ page }) => {
+  await page.goto('/');
+  const promised = (name: string) =>
+    page.locator(`meta[property="og:image${name}"]`).getAttribute('content');
+  const { origin, pathname } = new URL((await promised(''))!);
+  expect(origin).toMatch(/^https:/);
+  const size = await page.evaluate(async (src) => {
+    const image = new Image();
+    image.src = src;
+    await image.decode();
+    return [String(image.naturalWidth), String(image.naturalHeight)];
+  }, pathname);
+  expect(size).toEqual([await promised(':width'), await promised(':height')]);
+});
+
 test('William’s picture stays the same whatever happens', async ({ page }) => {
   await page.goto('/#work');
   const picture = page.locator('#work img');
