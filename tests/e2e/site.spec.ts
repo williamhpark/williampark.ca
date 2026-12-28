@@ -500,7 +500,7 @@ test('the guitar video only downloads when someone opens it, and closes again', 
 
   await page.getByRole('button', { name: 'Close' }).click();
   await expect(viewer).toBeHidden();
-  expect(await page.locator('#video video').evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  await expect(page.locator('#video video')).toHaveJSProperty('paused', true);
 
   await page.getByRole('link', { name: 'Watch me play' }).click();
   await page.keyboard.press('Escape');
