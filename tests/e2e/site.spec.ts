@@ -23,7 +23,8 @@ for (const { id, question, answer } of prompts) {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.getByRole('button', { name: question }).click();
     await expect(page.getByRole('heading', { name: headings[id]! })).toBeInViewport();
-    await expect(page.getByRole('heading', { level: 1 })).toBeHidden();
+    await expect(page.locator('#home')).toBeHidden();
+    await expect(page.locator('h1:visible, [aria-level="1"]:visible')).toHaveText(headings[id]!);
     await expect(page.getByRole('log')).toContainText(answer);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -515,7 +516,7 @@ test('the guitar video only downloads when someone opens it, and closes again', 
 
   await page.getByRole('button', { name: 'Close' }).click();
   await expect(viewer).toBeHidden();
-  expect(await page.locator('#video video').evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  await expect(page.locator('#video video')).toHaveJSProperty('paused', true);
 
   await page.getByRole('link', { name: 'Watch me play' }).click();
   await page.keyboard.press('Escape');
