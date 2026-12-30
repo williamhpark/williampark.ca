@@ -103,25 +103,6 @@ onPress('#strum', players.fun, () => fun.strum());
 onPress('#jump', players.fun, () => fun.jump());
 onPress('#kick', players.fun, () => fun.kick());
 
-const viewer = find<HTMLDialogElement>('#video');
-const video = find<HTMLVideoElement>('#video video');
-const watch = find<HTMLAnchorElement>('#watch');
-watch.addEventListener('click', (event) => {
-  event.preventDefault();
-  if (!video.src) video.src = watch.href;
-  players.fun.stop();
-  viewer.showModal();
-  video.muted = !sound.on;
-  video.play().catch(() => {});
-});
-viewer.addEventListener('click', ({ target }) => {
-  if (target !== video) viewer.close();
-});
-viewer.addEventListener('close', () => {
-  video.pause();
-  run(players, stage.dataset['scene']);
-});
-
 const STEPS: Record<string, [number, number]> = {
   ArrowLeft: [-60, 0],
   ArrowRight: [60, 0],
