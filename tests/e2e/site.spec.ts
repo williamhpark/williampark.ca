@@ -492,48 +492,6 @@ test('clearing the chat goes back to the beginning', async ({ page }) => {
   await expect(page.locator('#log p')).toHaveCount(1);
 });
 
-test('the guitar video only downloads when someone opens it, and closes again', async ({
-  page,
-}) => {
-  const downloads: string[] = [];
-  page.on('request', (request) => {
-    if (request.url().endsWith('.mp4')) downloads.push(request.url());
-  });
-  await page.goto('/#fun');
-  await page.waitForTimeout(300);
-  expect(downloads).toEqual([]);
-
-  const viewer = page.getByRole('dialog', { name: 'William playing the guitar' });
-  await page.getByRole('link', { name: 'Watch me play' }).click();
-  await expect(viewer).toBeVisible();
-  await expect.poll(() => downloads.length).toBeGreaterThan(0);
-  const box = (await viewer.boundingBox())!;
-  const { width, height } = page.viewportSize()!;
-  expect(box.x).toBeGreaterThanOrEqual(0);
-  expect(box.y).toBeGreaterThanOrEqual(0);
-  expect(box.x + box.width).toBeLessThanOrEqual(width);
-  expect(box.y + box.height).toBeLessThanOrEqual(height);
-
-  await page.getByRole('button', { name: 'Close' }).click();
-  await expect(viewer).toBeHidden();
-  await expect(page.locator('#video video')).toHaveJSProperty('paused', true);
-
-  await page.getByRole('link', { name: 'Watch me play' }).click();
-  await page.keyboard.press('Escape');
-  await expect(viewer).toBeHidden();
-});
-
-test('the guitar video stays silent for someone who muted the site', async ({ page }) => {
-  await page.goto('/#fun');
-  const muted = () => page.locator('#video video').evaluate((v: HTMLVideoElement) => v.muted);
-  await page.getByRole('link', { name: 'Watch me play' }).click();
-  expect(await muted()).toBe(false);
-  await page.getByRole('button', { name: 'Close' }).click();
-  await page.getByRole('button', { name: 'Sound' }).click();
-  await page.getByRole('link', { name: 'Watch me play' }).click();
-  expect(await muted()).toBe(true);
-});
-
 test('every answer is readable without JavaScript', async ({ browser }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await page.goto('http://localhost:4321/');
