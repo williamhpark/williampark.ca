@@ -23,6 +23,19 @@ const links = [
   },
   { name: 'GitHub', detail: 'williamhpark', href: 'https://github.com/williamhpark' },
 ];
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: title,
+    url: Astro.site,
+    jobTitle: 'Software Engineer',
+    worksFor: { '@type': 'Organization', name: 'Uber' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Waterloo' },
+    sameAs: links.map(({ href }) => href).filter((href) => href.startsWith('https:')),
+  },
+};
 ---
 
 <!doctype html>
@@ -44,6 +57,7 @@ const links = [
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="William as a cartoon, waving, next to his name" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(profile)} />
   </head>
   <body>
     <main id="stage" data-scene="home">
