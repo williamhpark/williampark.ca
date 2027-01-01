@@ -18,14 +18,14 @@
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.66.1",
     "@types/node": "^22.20.8",
-    "astro": "^7.5.3",
+    "astro": "^7.5.4",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@fontsource-variable/hanken-grotesk": "^6.0.0"
+    "@fontsource-variable/hanken-grotesk": "^6.0.1"
   },
   "overrides": {
     "css-select": "7.0.0",
