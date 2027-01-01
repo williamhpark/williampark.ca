@@ -3,7 +3,8 @@ import { projects } from '../../src/data/projects';
 
 const withProjects = 'http://localhost:4322/';
 
-test.beforeEach(({ page }) => {
+test.beforeEach(async ({ page }) => {
+  await page.route('https://visits.example/**', (route) => route.fulfill());
   page.on('pageerror', (error) => {
     throw error;
   });

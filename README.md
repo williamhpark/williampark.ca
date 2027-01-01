@@ -28,6 +28,10 @@ Cloudflare Turnstile keeps bots out. Turn it on in this order, so no real messag
 1. Set `PUBLIC_TURNSTILE_SITE_KEY` to the site key in Render, and wait for the site to redeploy.
 2. Paste the secret key into Formspree's CAPTCHA settings. It never goes in this repo or in Render.
 
+## Visits
+
+`PUBLIC_VISITS_ENDPOINT` in `render.yaml` points to [GoatCounter](https://www.goatcounter.com), which counts visits and clicks without cookies. Without it, nothing is counted. Never send it anything a visitor types.
+
 ## Deploy
 
 Merging to `main` deploys the site once the GitHub checks pass. If they fail, the current site stays up.

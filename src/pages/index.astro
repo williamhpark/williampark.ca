@@ -242,7 +242,7 @@ const links = [
         <ul>
           {links.map(({ name, detail, href }) => (
             <li>
-              <a class="reveal" href={href} target="_blank" rel="noopener">
+              <a id={name.toLowerCase()} class="reveal" href={href} target="_blank" rel="noopener">
                 {name}
                 <span>{detail}</span>
               </a>
