@@ -20,6 +20,7 @@ createServer(async ({ url }, response) => {
     const body = await readFile(join(folder, file));
     response.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'text/plain' }).end(body);
   } catch {
-    response.writeHead(404).end();
+    const lost = await readFile(join(folder, '404.html'));
+    response.writeHead(404, { 'Content-Type': types['.html'] }).end(lost);
   }
 }).listen(Number(port), 'localhost');
