@@ -229,10 +229,14 @@ form.addEventListener('submit', (event) => {
 async function failureSending(message: Message) {
   if (!(await acceptsEmail(message.email))) return cannotReceive(message.email);
   const token = siteKey && (await humanToken(find('#human'), siteKey));
-  if (siteKey && !token)
+  if (siteKey && !token) {
+    countEvent('message failed: bot check');
     return `The check that you’re a person didn’t work. Try again, or email ${address}.`;
-  if (!(await send(endpoint!, message, token)))
+  }
+  if (!(await send(endpoint!, message, token))) {
+    countEvent('message failed: form service');
     return `That didn’t go through. Try again, or email ${address}.`;
+  }
   return '';
 }
 
