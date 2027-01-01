@@ -96,6 +96,18 @@ test('search engines get the address that doesn’t redirect', async ({ page }) 
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', address);
 });
 
+test('search engines can tell which William Park this is', async ({ page }) => {
+  await page.goto('/');
+  const profile = JSON.parse(
+    (await page.locator('script[type="application/ld+json"]').textContent())!,
+  );
+  expect(profile.mainEntity).toMatchObject({
+    name: 'William Park',
+    url: 'https://www.williampark.ca/',
+    sameAs: ['https://www.linkedin.com/in/williamparkuw/', 'https://github.com/williamhpark'],
+  });
+});
+
 test('William’s picture loads on every page', async ({ page }) => {
   for (const id of ['home', 'work', 'school', 'fun', 'contact']) {
     await page.goto('about:blank');
