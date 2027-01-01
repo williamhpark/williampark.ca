@@ -30,17 +30,26 @@ test('questions, buttons, and links are counted', async ({ page }) => {
     .toEqual(['/', 'question: school', 'button: honk', 'question: contact', 'link: linkedin']);
 });
 
-test('a sent message is counted, without what it says', async ({ page }) => {
+async function sendMessage(page: Page, { person = true, formStatus = 200 } = {}) {
   const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
   await page.route('https://dns.google/**', (route) =>
     route.fulfill({ headers, json: { Status: 0, Answer: [{ type: 15, data: '10 mx.b.co.' }] } }),
   );
-  await page.route('https://forms.example/**', (route) => route.fulfill({ headers, json: {} }));
+  await page.route('https://forms.example/**', (route) =>
+    route.fulfill({
+      headers,
+      status: route.request().method() === 'POST' ? formStatus : 200,
+      json: {},
+    }),
+  );
   await page.route('https://challenges.cloudflare.com/**', (route) =>
     route.fulfill({
       contentType: 'text/javascript',
       body: `window.turnstile = {
-        render(_, options) { setTimeout(() => options.callback('token')); return 'widget'; },
+        render(_, options) {
+          setTimeout(() => options['${person ? 'callback' : 'error-callback'}']('token'));
+          return 'widget';
+        },
         remove() {},
       };`,
     }),
@@ -49,9 +58,20 @@ test('a sent message is counted, without what it says', async ({ page }) => {
   await page.getByLabel('Your email').fill('someone@b.co');
   await page.getByLabel('Message to William').fill('A private note');
   await page.getByRole('button', { name: 'Send message' }).click();
-  await expect.poll(names).toEqual(['/', 'message sent']);
-  expect(counted.join()).not.toMatch(/someone|private/);
-});
+  return { counted, names };
+}
+
+for (const [result, options] of Object.entries({
+  'message sent': {},
+  'message failed: bot check': { person: false },
+  'message failed: form service': { formStatus: 500 },
+})) {
+  test(`"${result}" is counted, without what the message says`, async ({ page }) => {
+    const { counted, names } = await sendMessage(page, options);
+    await expect.poll(names).toEqual(['/', result]);
+    expect(counted.join()).not.toMatch(/someone|private/);
+  });
+}
 
 test('the page still works when counting is blocked', async ({ page }) => {
   await page.route('https://visits.example/**', (route) => route.abort());
