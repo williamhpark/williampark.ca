@@ -26,5 +26,7 @@ services:
         sync: false
       - key: PUBLIC_TURNSTILE_SITE_KEY
         sync: false
+      - key: PUBLIC_VISITS_ENDPOINT
+        value: https://williampark.goatcounter.com/count
       - key: PUBLIC_SHOW_PROJECTS
         value: 'false'

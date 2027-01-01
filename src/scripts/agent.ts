@@ -11,6 +11,7 @@ import { machineSound } from './machines';
 import { acceptsEmail, cannotReceive, mailto, problemWith, send, type Message } from './message';
 import { SchoolScene } from './school';
 import { Sound } from './sound';
+import { countClicks, countEvent, countVisit } from './visits';
 import { WorkScene } from './work';
 
 const find = <T extends Element = HTMLElement>(selector: string) => {
@@ -241,11 +242,15 @@ async function deliver(message: Message) {
   problem.textContent = await failureSending(message);
   button.disabled = false;
   if (problem.textContent) return;
+  countEvent('message sent');
   say(message.note, 'visitor');
   say(`Sent. William will reply to ${message.email}.`);
   form.reset();
   writing(false);
 }
+
+countVisit();
+countClicks();
 
 const linked = prompts.find((p) => `#${p.id}` === location.hash);
 clearChat();
