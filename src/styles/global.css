@@ -229,6 +229,58 @@ h3 {
   font-weight: 500;
 }
 
+body:has(#lost) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body:has(#lost) #stage {
+  min-height: 100svh;
+}
+
+#lost a {
+  display: inline-block;
+  padding: 10px 0;
+  font-weight: 500;
+}
+
+#lost svg {
+  width: min(320px, 70vw);
+  margin-top: auto;
+}
+
+#lost .legs,
+#lost .neck {
+  fill: none;
+  stroke: #2b2622;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#lost .neck {
+  stroke-width: 14;
+}
+
+#lost .dark {
+  fill: #2b2622;
+}
+
+#lost .body {
+  fill: #8d7862;
+}
+
+#lost .wing {
+  fill: #6f5d4b;
+}
+
+#lost .chest {
+  fill: #d8c8ae;
+}
+
+#lost .light {
+  fill: #f7f1e4;
+}
+
 .toys {
   display: flex;
   flex-wrap: wrap;
